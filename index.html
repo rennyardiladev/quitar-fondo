@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5f1">
+<title>Quita el fondo de tus fotos</title>
+<meta name="description" content="Sube una foto y te la devuelvo sin fondo. Gratis, desde el teléfono.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="env">
+    <header class="cab">
+        <h1>Quita el fondo de tus fotos</h1>
+        <p class="pastilla">Gratis: 5 fotos al día</p>
+        <p class="intro">Sube una foto y te la devuelvo sin fondo, lista para tu catálogo, tu estado de WhatsApp o tu tienda.</p>
+    </header>
+
+    <section class="tarjeta">
+        <h2>Sube tu foto</h2>
+        <input id="archivo" type="file" accept="image/*" class="oculto">
+        <div class="acciones">
+            <button id="elegir" type="button" class="boton boton--principal">Elegir una foto</button>
+            <button id="otra" type="button" class="boton boton--secundario oculto">Probar con otra</button>
+        </div>
+        <p id="cupo" class="nota"></p>
+
+        <div id="progreso" class="progreso oculto">
+            <div class="barra"><span></span></div>
+            <p id="paso" class="paso"></p>
+            <p class="nota">La primera foto tarda un poco más porque carga el modelo.</p>
+        </div>
+
+        <div id="error" class="aviso aviso--alerta oculto">
+            <strong>No salió</strong>
+            <p id="errorTexto"></p>
+        </div>
+
+        <div id="sinCupo" class="aviso aviso--alerta oculto">
+            <strong>Se acabaron los recortes de hoy</strong>
+            <p>Mañana vuelves a tener 5 gratis. Si necesitas más, el plan Pro estará disponible muy pronto.</p>
+        </div>
+
+        <div id="par" class="par oculto">
+            <figure class="figura">
+                <img id="imgOriginal" alt="La foto que subiste">
+                <figcaption>Original</figcaption>
+            </figure>
+            <figure id="figFinal" class="figura figura--final oculto">
+                <img id="imgFinal" alt="La misma foto con el fondo quitado">
+                <figcaption>Sin fondo</figcaption>
+            </figure>
+        </div>
+
+        <div id="opciones" class="opciones oculto">
+            <p class="etiqueta">Fondo de la foto final</p>
+            <div id="fondos" class="segmentado">
+                <button type="button" data-fondo="transparente" class="activo">Transparente</button>
+                <button type="button" data-fondo="blanco">Blanco</button>
+                <button type="button" data-fondo="crema">Crema</button>
+            </div>
+            <div class="acciones">
+                <a id="descargar" class="boton boton--principal" download="foto-sin-fondo.png">Guardar la foto</a>
+                <button id="compartir" type="button" class="boton boton--secundario oculto">Compartir</button>
+            </div>
+            <p id="pista" class="nota"></p>
+        </div>
+    </section>
+
+    <section class="tarjeta">
+        <h2>Plan Pro</h2>
+        <ul class="lista">
+            <li>Recortes sin límite, todos los días.</li>
+            <li>Fotos más grandes, hasta 4.000 px por lado.</li>
+            <li>Varias fotos de una vez y sin esperar turno.</li>
+        </ul>
+        <div class="acciones">
+            <button type="button" class="boton boton--secundario" disabled>Próximamente</button>
+        </div>
+        <p class="nota">Estamos afinando el cobro. Por ahora todo es gratis, con el límite diario.</p>
+    </section>
+
+    <footer class="pie">
+        Hecho para fotos de producto, retratos y catálogos. Si el recorte no queda perfecto, prueba con una foto donde el fondo contraste con lo que quieres recortar.
+    </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
